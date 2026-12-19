@@ -1,0 +1,46 @@
+# Python ve sanal ortam
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Eğitilmiş büyük model ağırlıkları ve model klasörü
+backend/models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Frontend bağımlılıkları ve derleme çıktıları
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Ortam değişkenleri ve gizli ayarlar
+.env
+.env.local
+.env.*.local
+
+# Geçici dosyalar, loglar ve işletim sistemi kalıntıları
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Eğitim veri setleri
+*.pkl
+
+# Diğer gizli ortam dosyaları
+.env.*
+!.env.example
