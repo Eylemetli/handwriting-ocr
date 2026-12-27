@@ -110,7 +110,45 @@ handwriting-ocr/
 
 ---
 
-## 6. Model Dosyalarının Yerleştirilmesi
+## 6. Yapay Zekâ Modeli ve Veri Setleri
+
+### 6.1. Kullanılan Yapay Zekâ Modeli
+
+Projede Microsoft tarafından geliştirilen, Transformer tabanlı
+[microsoft/trocr-base-handwritten](https://huggingface.co/microsoft/trocr-base-handwritten)
+modeli kullanılmıştır.
+
+Önceden eğitilmiş model, Türkçe ve İngilizce el yazısı tanıma
+performansını geliştirmek amacıyla Google Colab ortamında PyTorch
+ve Hugging Face Transformers kullanılarak ince ayar (fine-tuning)
+yöntemiyle yeniden eğitilmiştir.
+
+### 6.2. Kullanılan Veri Setleri
+
+Modelin eğitiminde Hugging Face platformundan elde edilen gerçek
+ve sentetik el yazısı veri setleri kullanılmıştır.
+
+| Veri Seti | Dil | Veri Türü | Örnek Sayısı |
+| --- | --- | --- | ---: |
+| [IAM-line](https://huggingface.co/datasets/Teklia/IAM-line) | İngilizce | Gerçek el yazısı | 10.373 |
+| [Turkic OCR Generated Data](https://huggingface.co/datasets/treoa/turkic-ocr-generated-data) | Türkçe | Sentetik el yazısı | 13.617 |
+| **Toplam** | | | **23.990** |
+
+İlk eğitimde kullanılan veri setinin dağılımı:
+
+- Eğitim (Training): 18.099 örnek
+- Doğrulama (Validation): 1.976 örnek
+- Test: 3.915 örnek
+
+Ayrıca modelin gerçek el yazılarına uyumunu geliştirmek amacıyla
+6 el yazısı sayfasından elde edilen 111 etiketli satır görüntüsü
+ek ince ayar çalışmalarında kullanılmıştır.
+
+Modelin eğitim kodları proje deposunda bulunan
+[Handwritten_Text_Recognition_TrOCR.ipynb](./Handwritten_Text_Recognition_TrOCR.ipynb)
+dosyasında yer almaktadır.
+
+### 6.3. Model Dosyalarının Yerleştirilmesi
 
 Eğitilmiş TrOCR model ağırlıkları boyut nedeniyle Git deposuna dahil edilmemiştir. Model dosyalarının aşağıdaki dizinde bulunması gerekir:
 
